@@ -18,6 +18,7 @@
   p { max-width: 42rem; margin: .75rem 0 0; }
   ul { list-style: none; margin: 0; padding: 0; }
   .films { margin-top: 2.5rem; display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+  .films.one { grid-template-columns: minmax(0, 38rem); }
   .film { display: block; color: inherit; text-decoration: none; }
   .film img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }
   .film strong { display: block; margin-top: .75rem; font-size: 1.25rem; line-height: 1.3; }
@@ -45,6 +46,8 @@
   .brief h3 { margin: 2rem 0 0; } .brief p:first-child { margin-top: 0; }
   .brief ul, .brief ol { max-width: 42rem; margin: .75rem 0 0; padding-left: 1.4rem; } .brief ul { list-style: disc; } .brief li { margin: .3rem 0; }
   .brief code { font-size: .9em; overflow-wrap: anywhere; }
+  .also { margin-top: 2rem; }
+  .notes b { color: var(--ink); }
   .notes { color: var(--soft); font-size: .9375rem; }
   #tip { position: fixed; z-index: 2; pointer-events: none; background: #fff; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 4px 16px #16304f2e; padding: .4rem .7rem; font-size: .875rem; }
   #tip strong { display: block; font-size: 1rem; }
@@ -53,47 +56,62 @@
 <body>
 <main>
   <h1>White Winds</h1>
-  <p>Four AI models got the same recording, the same picture and <a href="#brief">the same brief</a>: build a 3D film that follows the music. Each one worked alone. Here are the films, and what each one took to make.</p>
-  <p>Best on a computer, in Chrome, with headphones. The first few seconds are silent.</p>
+  <p>I gave four AI models the same piece of music, the same picture and <a href="#brief">the same instructions</a>. Each had to create a 3D animated film that followed the music, working independently and making its own creative decisions.</p>
+  <p>Here’s what they came up with, how long they took and what they cost.</p>
+  <p>Best watched on a computer, in Chrome, with headphones. Give the music a few seconds to come in.</p>
   <ul class="films"><li><a class="film" href="opus/"><img src="stills/opus.jpg" alt="A golden mosaic dome seen from below, with white birds circling under a painted night sky" width="1280" height="720"><strong>Opus 5.6</strong><span>White Winds, 14:36</span></a></li><li><a class="film" href="astra/"><img src="stills/astra.jpg" alt="A white sailing boat on turquoise water below spiral towers and domes" width="1280" height="720"><strong>GPT-6.3 Astra</strong><span>The Five Lights, 9:00</span></a></li><li><a class="film" href="gemini/"><img src="stills/gemini.jpg" alt="A dark hall of pale crystals with glowing colored spheres" width="1280" height="720"><strong>Gemini Neon</strong><span>White Winds, 9:40</span></a></li><li><a class="film" href="grok/"><img src="stills/grok.jpg" alt="Three open spiral towers standing on a small white island in a dark blue sea" width="1280" height="720"><strong>Grok 4.7</strong><span>White Winds, 9:36</span></a></li></ul>
+  
 
-  <h2>What each film cost</h2>
-  <p>Tokens used, priced at each company’s public rates. A model rereads its earlier work on every request, and that repeated input is billed at a large discount.</p>
+  <h2>What did it take to make each film?</h2>
+  <p>There was quite a difference in how the four models went about their work.</p>
+  <p>Grok finished in under half an hour. Astra and Gemini took the better part of an hour. Opus spent nearly seven hours on its film, working well beyond the nine minutes I’d asked for.</p>
+  <p>At published API prices, the most expensive film cost more than twelve times as much as the cheapest.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="What each film took"><table><thead><tr><td></td><th scope="col">Opus 5.6</th><th scope="col">GPT-6.3 Astra</th><th scope="col">Gemini Neon</th><th scope="col">Grok 4.7</th></tr></thead><tbody><tr><th scope="row"><b>Estimated cost</b></th><td>$94.49</td><td>$10.88</td><td>$7.72</td><td>$15.50</td></tr><tr><th scope="row">Working time</th><td>6h 58m</td><td>42m</td><td>49m</td><td>28m</td></tr><tr><th scope="row">Film length</th><td>14:36</td><td>9:00</td><td>9:40</td><td>9:36</td></tr><tr><th scope="row">Output tokens</th><td>1.4M</td><td>73K</td><td>252K</td><td>95K</td></tr><tr><th scope="row">Model requests</th><td>666</td><td>138</td><td>57</td><td>—</td></tr><tr><th scope="row">Lines of code</th><td>3,401</td><td>3,688</td><td>5,946</td><td>2,159</td></tr></tbody></table></div>
+  <p class="also">The cost charts break down what each model spent reading new material, rereading material it had already seen and producing its own work. Rereading is generally much cheaper, although the sheer volume of it can add up.</p>
   <ul class="legend"><li><i class="s1"></i>New input</li><li><i class="s2"></i>Repeated input (discounted)</li><li><i class="s3"></i>Output</li></ul>
   <div class="row"><b>Opus 5.6</b><div class="track"><div class="bar stack" style="width:84.00%"><i class="s1" style="flex:38.4094" tabindex="0" role="img" aria-label="Opus 5.6, New input: $38.41" data-v="$38.41" data-n="New input, 4.8M tokens"></i><i class="s2" style="flex:29.0000" tabindex="0" role="img" aria-label="Opus 5.6, Repeated input (discounted): $29.00" data-v="$29.00" data-n="Repeated input (discounted), 145.0M tokens"></i><i class="s3" style="flex:27.0761" tabindex="0" role="img" aria-label="Opus 5.6, Output: $27.08" data-v="$27.08" data-n="Output, 1.4M tokens"></i></div><span>$94.49</span></div></div><div class="row"><b>GPT-6.3 Astra</b><div class="track"><div class="bar stack" style="width:9.67%"><i class="s1" style="flex:1.5481" tabindex="0" role="img" aria-label="GPT-6.3 Astra, New input: $1.55" data-v="$1.55" data-n="New input, 194K tokens"></i><i class="s2" style="flex:6.4115" tabindex="0" role="img" aria-label="GPT-6.3 Astra, Repeated input (discounted): $6.41" data-v="$6.41" data-n="Repeated input (discounted), 16.0M tokens"></i><i class="s3" style="flex:2.9218" tabindex="0" role="img" aria-label="GPT-6.3 Astra, Output: $2.92" data-v="$2.92" data-n="Output, 73K tokens"></i></div><span>$10.88</span></div></div><div class="row"><b>Gemini Neon</b><div class="track"><div class="bar stack" style="width:6.86%"><i class="s1" style="flex:2.1698" tabindex="0" role="img" aria-label="Gemini Neon, New input: $2.17" data-v="$2.17" data-n="New input, 723K tokens"></i><i class="s2" style="flex:1.7705" tabindex="0" role="img" aria-label="Gemini Neon, Repeated input (discounted): $1.77" data-v="$1.77" data-n="Repeated input (discounted), 11.8M tokens"></i><i class="s3" style="flex:3.7798" tabindex="0" role="img" aria-label="Gemini Neon, Output: $3.78" data-v="$3.78" data-n="Output, 252K tokens"></i></div><span>$7.72</span></div></div><div class="row"><b>Grok 4.7</b><div class="track"><div class="bar stack" style="width:13.78%"><i class="s1" style="flex:0.6813" tabindex="0" role="img" aria-label="Grok 4.7, New input: $0.68" data-v="$0.68" data-n="New input, 341K tokens"></i><i class="s2" style="flex:14.2460" tabindex="0" role="img" aria-label="Grok 4.7, Repeated input (discounted): $14.25" data-v="$14.25" data-n="Repeated input (discounted), 28.5M tokens"></i><i class="s3" style="flex:0.5691" tabindex="0" role="img" aria-label="Grok 4.7, Output: $0.57" data-v="$0.57" data-n="Output, 95K tokens"></i></div><span>$15.50</span></div></div>
   <div class="small"><section><h3>Working time</h3><div class="row"><b>Opus 5.6</b><div class="track"><div class="bar s1" style="width:70.00%"></div><span>6 h 58 min</span></div></div><div class="row"><b>GPT-6.3 Astra</b><div class="track"><div class="bar s1" style="width:6.97%"></div><span>42 min</span></div></div><div class="row"><b>Gemini Neon</b><div class="track"><div class="bar s1" style="width:8.17%"></div><span>49 min</span></div></div><div class="row"><b>Grok 4.7</b><div class="track"><div class="bar s1" style="width:4.78%"></div><span>28 min</span></div></div></section><section><h3>Output tokens</h3><div class="row"><b>Opus 5.6</b><div class="track"><div class="bar s1" style="width:70.00%"></div><span>1.4M</span></div></div><div class="row"><b>GPT-6.3 Astra</b><div class="track"><div class="bar s1" style="width:3.78%"></div><span>73K</span></div></div><div class="row"><b>Gemini Neon</b><div class="track"><div class="bar s1" style="width:13.03%"></div><span>252K</span></div></div><div class="row"><b>Grok 4.7</b><div class="track"><div class="bar s1" style="width:4.90%"></div><span>95K</span></div></div></section><section><h3>Requests to the model</h3><div class="row"><b>Opus 5.6</b><div class="track"><div class="bar s1" style="width:70.00%"></div><span>666</span></div></div><div class="row"><b>GPT-6.3 Astra</b><div class="track"><div class="bar s1" style="width:14.50%"></div><span>138</span></div></div><div class="row"><b>Gemini Neon</b><div class="track"><div class="bar s1" style="width:5.99%"></div><span>57</span></div></div><div class="row"><b>Grok 4.7</b><div class="track"><span class="none">not reported</span></div></div></section><section><h3>Lines of code</h3><div class="row"><b>Opus 5.6</b><div class="track"><div class="bar s1" style="width:40.04%"></div><span>3,401</span></div></div><div class="row"><b>GPT-6.3 Astra</b><div class="track"><div class="bar s1" style="width:43.42%"></div><span>3,688</span></div></div><div class="row"><b>Gemini Neon</b><div class="track"><div class="bar s1" style="width:70.00%"></div><span>5,946</span></div></div><div class="row"><b>Grok 4.7</b><div class="track"><div class="bar s1" style="width:25.42%"></div><span>2,159</span></div></div></section></div>
 
-  <h2>All the numbers</h2>
+  <h2>A closer look</h2>
   <div class="scroll" tabindex="0" role="region" aria-label="All the numbers"><table><thead><tr><td></td><th scope="col">Opus 5.6</th><th scope="col">GPT-6.3 Astra</th><th scope="col">Gemini Neon</th><th scope="col">Grok 4.7</th></tr></thead><tbody><tr><th scope="row">Effort setting</th><td>max</td><td>max</td><td>xhigh (its highest)</td><td>xhigh (its highest)</td></tr><tr><th scope="row">Film length</th><td>14:36</td><td>9:00</td><td>9:40</td><td>9:36</td></tr><tr><th scope="row">Working time</th><td>6 h 58 min</td><td>42 min</td><td>49 min</td><td>28 min</td></tr><tr><th scope="row">Cost at list prices</th><td>$94.49</td><td>$10.88</td><td>$7.72</td><td>$15.50</td></tr><tr><th scope="row">New input tokens</th><td>4,801,903</td><td>193,510</td><td>723,257</td><td>340,666</td></tr><tr><th scope="row">Repeated input tokens</th><td>145,000,110</td><td>16,028,727</td><td>11,803,094</td><td>28,492,032</td></tr><tr><th scope="row">Output tokens</th><td>1,353,807</td><td>73,046</td><td>251,989</td><td>94,852</td></tr><tr><th scope="row">Of which thinking</th><td>not reported</td><td>10,941</td><td>49,573</td><td>not reported</td></tr><tr><th scope="row">Most read in one request</th><td>375,543</td><td>202,406</td><td>360,363</td><td>not reported</td></tr><tr><th scope="row">Requests to the model</th><td>666</td><td>138</td><td>57</td><td>not reported</td></tr><tr><th scope="row">Tool actions</th><td>1,109</td><td>142</td><td>143</td><td>300</td></tr><tr><th scope="row">Lines of code</th><td>3,401</td><td>3,688</td><td>5,946</td><td>2,159</td></tr><tr><th scope="row">Code files</th><td>24</td><td>18</td><td>19</td><td>16</td></tr><tr><th scope="row">Code size</th><td>457 KB</td><td>175 KB</td><td>255 KB</td><td>77 KB</td></tr><tr><th scope="row">Download size with music</th><td>69 MB</td><td>16 MB</td><td>15 MB</td><td>12 MB</td></tr><tr><th scope="row">Frame rate at 1920×1080</th><td>60 per second</td><td>60 per second</td><td>60 per second</td><td>60 per second</td></tr></tbody></table></div>
-
-  <h2>Prices used</h2>
-  <p>US dollars per million tokens, December 2026.</p>
+  <p class="also">Prices in US dollars per million tokens, December 2026.</p>
   <div class="scroll prices"><table><thead><tr><th scope="col">Model</th><th scope="col">New input</th><th scope="col">Repeated input</th><th scope="col">Output</th></tr></thead><tbody><tr><th scope="row">Opus 5.6</th><td>$4.00 ($8.00 when saved for reuse)</td><td>$0.20</td><td>$20.00</td></tr><tr><th scope="row">GPT-6.3 Astra</th><td>$8.00</td><td>$0.40</td><td>$40.00</td></tr><tr><th scope="row">Gemini Neon</th><td>$3.00</td><td>$0.15</td><td>$15.00</td></tr><tr><th scope="row">Grok 4.7</th><td>$2.00</td><td>$0.50</td><td>$6.00</td></tr></tbody></table></div>
 
   <h2 id="brief">The brief</h2>
-  <p>Every model received exactly this message, along with the picture. Only the file paths are shortened here.</p>
-  <div class="brief"><p>Create an ambient, music-video-style 3D visualization of the recording below, running in a web browser. Use any stack you like, as long as it has a 3D engine. The music is a cover. It and the attached image are both loosely based on Andreas Vollenweider&#39;s 1984 album <em>White Winds</em>.</p>
-<p>This is a contest. Other agents have the same brief, and the most captivating, detailed and visually awe-inspiring entry wins.</p>
+  <p>Each model received the following instructions and the same reference image. I’ve edited the wording for this page, shortened the file paths and made a minor editorial omission.</p>
+  <div class="brief"><p>Create an ambient, music-video-style 3D visualization of the recording below that runs in a web browser. Use any technology you like, provided it includes a 3D engine.</p>
+<p>The music and reference image are loosely inspired by Andreas Vollenweider’s 1984 album <em>White Winds</em>.</p>
+<p>This is a contest. Several other agents are working from the same brief. The most captivating, detailed and visually awe-inspiring entry wins.</p>
 <h3>Files</h3>
 <ul>
-<li>Music: <code>[local path]/andreas.mp3</code> (36:23). Copy it into your own folder.</li>
-<li>Image: attached, and at <code>[local path]/image.png</code>. Use it as inspiration.</li>
+<li><strong>Music</strong> — <code>[local path]/andreas.mp3</code> (36:23). Copy it into your own folder.</li>
+<li><strong>Reference image</strong> — Attached, and available at <code>[local path]/image.png</code>.</li>
 </ul>
 <h3>The look</h3>
-<p>Blue sky, thick white fog, white stucco or terracotta buildings, and rippling water. The image shows three tapering white towers wrapped in spiral ramps, with open columns all the way up and bases that dissolve into fog. Beyond that, colors, textures, camera and lens are yours. It should feel ambient and immersive.</p>
+<p>Blue skies, thick white fog, white stucco or terracotta buildings and rippling water.</p>
+<p>The reference image shows three tapering white towers wrapped in spiral ramps, with open columns running all the way up. Their bases disappear into the fog.</p>
+<p>Beyond that, the colors, textures, camera work and choice of lens are yours. I want to feel immersed in this world.</p>
 <h3>The opening</h3>
-<p>The music and visuals start together when the page opens. If the browser blocks sound, show a simple, beautiful start screen and begin both on the click.</p>
-<p>The camera starts pointed up at a blue sky where a dual eclipse is just beginning: the moon and the Earth both cross the sun, seen from some other world. The eclipse goes through to darkness, then the sky begins to lighten. As the music swells, the camera pans down and the landscape slowly appears through the fog.</p>
-<h3>Tie the music to the world</h3>
-<p>Study the recording before you design anything. Use spectrograms, note and onset detection, separated instruments, or listen to it if you can. Build a list of timed moments and decide what each one does in the world.</p>
-<p>Specific sounds should cause specific events. For example, you&#39;ll hear lapping water near the first minute, and harp notes that climb in sequence. Making everything pulse with the volume is not enough.</p>
-<h3>Where it goes</h3>
-<p>What happens in this world is up to you. The camera might travel through the landscape. Things might be built, torn down, fly through the sky or rise out of the water. You can move to a completely different world between tracks.</p>
-<p>Here is how I picture the start of track 3. We climb stairs into thicker and thicker white fog, then find ourselves in a hall of clinking glass: stalactites, stalagmites, long hanging panels and tubes, with mysterious lights in the distance. Then the pan flute begins, and things start to move or light up. Use this, change it, or do something better.</p>
+<p>The music and visuals should begin together when the page opens. If the browser blocks autoplay, give us a simple, beautiful opening screen and start both with a click.</p>
+<p>We begin looking up into a blue sky. A double eclipse is just getting underway. From somewhere beyond Earth, we watch both the Earth and the moon pass in front of the sun.</p>
+<p>The sky goes dark, then gradually begins to brighten. As the music swells, the camera tilts down and the landscape slowly emerges from the fog.</p>
+<h3>Following the music</h3>
+<p>Study the recording before designing anything. You might use spectrograms, identify individual notes and their timing, isolate instruments or simply listen, if you can.</p>
+<p>Make a list of musical moments and decide what happens in the world at each one.</p>
+<p>Around the first minute, for instance, you’ll hear water lapping. Elsewhere, you’ll hear a succession of rising harp notes. I want to see those individual sounds find their way into the film. Having everything pulse in time with the volume won’t be enough.</p>
+<h3>Where the film goes</h3>
+<p>This is largely up to you.</p>
+<p>We might travel through the landscape, watch buildings take shape or crumble, see things fly overhead or rise out of the water. You could take us somewhere entirely different between tracks.</p>
+<p>Here’s how I imagine the beginning of the third track.</p>
+<p>We climb a staircase into increasingly dense white fog. When it clears, we find ourselves in a vast hall of clinking glass. There are stalactites and stalagmites, long suspended panels and tubes, and mysterious lights in the distance.</p>
+<p>Then the pan flute begins, and something stirs.</p>
+<p>Feel free to use that idea, change it or come up with something better.</p>
 <h3>Length</h3>
-<p>Required: from the start to about 9:00, which covers tracks 1 and 2 and the opening of track 3. Get that to a very high standard before adding more. You may continue as far as the full recording if the quality holds. Wherever you stop, end on purpose, with the picture and music fading out together.</p>
+<p>Take us from the beginning of the recording to roughly the nine-minute mark. That covers the first two tracks and the opening of the third.</p>
+<p>Get those nine minutes to a very high standard before going any further. You’re welcome to continue through the entire recording if you can sustain the quality.</p>
+<p>Wherever you decide to finish, give the film a deliberate ending, fading the picture and music out together.</p>
 <h3>Tracks</h3>
-<p>(start times are approximate, and from track 6 on the music runs roughly 10–20 seconds earlier than listed)</p>
+<p>These timings are approximate. From track six onward, the music generally begins 10–20 seconds earlier than listed.</p>
 <ol>
 <li>0:00 The White Winds / The White Boat (First View)</li>
 <li>1:49 Hall of the Stairs / Hall of the Mosaics (Meeting You)</li>
@@ -108,28 +126,31 @@
 </ol>
 <h3>Practical requirements</h3>
 <ul>
-<li>It starts with one command and plays in current Chrome with no internet connection.</li>
-<li>Aim for a smooth 60 fps at 1920×1080 on an Apple M4 laptop with 32 GB of memory.</li>
-<li>Adding <code>?t=SECONDS</code> to the address starts it at that point. Picture and music stay in sync after pausing, seeking or switching tabs.</li>
-<li>You may build models, download them, or pre-render anything. Downloads must be free to use, with sources listed in the README. Blender 5.3.1, ffmpeg, Node and Python are already installed on this machine.</li>
-<li>Keep everything on this machine. Don&#39;t publish the page or upload the recording.</li>
-<li>Work only in your own folder, and don&#39;t look at other entries. Pick a free port, and don&#39;t stop any process you didn&#39;t start.</li>
+<li>The film should launch with a single command and play offline in Chrome.</li>
+<li>Aim for a steady 60 frames per second at 1920 × 1080 on an Apple M4 laptop with 32 GB of memory.</li>
+<li>Adding <code>?t=SECONDS</code> to the address should start the film at that point. Keep the picture and music synchronized when pausing, seeking or switching tabs.</li>
+<li>You may create your own models, download existing ones or pre-render material. Anything you download must be free to use. Credit your sources in the README.</li>
+<li>Blender 5.3.1, ffmpeg, Node and Python are already installed.</li>
+<li>Keep everything on this machine. Don’t publish the page or upload the recording.</li>
+<li>Work exclusively in your own folder. Don’t look at the other entries. Choose an available port and leave other processes alone.</li>
 </ul>
-<h3>Check your own work</h3>
-<p>Look at it as a viewer would. Take screenshots across the whole timeline in a browser that is using the GPU, and watch the transitions. Fix anything flat, empty, repetitive, washed out or broken, then look again. Do several rounds of this.</p>
-<h3>When you finish</h3>
-<p>Include a README with the run command, a table of music moments and what each one triggers, and any known problems. Reply with the folder, the command and a short summary.</p>
-<p>Work on your own until it&#39;s finished. If something is unclear, make the choice yourself, note it and keep going. A coordinating agent is available if you are truly blocked.</p>
+<h3>Watch your own film</h3>
+<p>Watch it the way an audience would.</p>
+<p>Take screenshots throughout the film in a GPU-accelerated browser. Pay particular attention to transitions. Look for anything that feels flat, empty, repetitive, washed out or broken.</p>
+<p>Fix it, then watch it again. Do this several times.</p>
+<h3>When you’re finished</h3>
+<p>Include a README with the launch command, a table of musical moments and their corresponding visual events, and any known problems.</p>
+<p>Reply with the folder location, the command and a short summary of your work.</p>
+<p>Work independently until you’re finished. If something is unclear, use your judgment, make a note of your decision and carry on. A coordinating agent is available if you get genuinely stuck.</p>
 </div>
 
-  <h2>How this was counted</h2>
+  <h2>A few notes on the numbers</h2>
   <div class="notes">
-    <p>Token counts come from each agent’s own logs. The costs are estimates at public rates. The work ran through existing accounts, so they are not what was actually billed.</p>
-    <p>Working time runs from the brief to the finished film, including waiting on renders. Several agents shared one laptop for part of that time, so treat it as a rough guide.</p>
-    <p>Gemini Neon’s numbers include a repair made after its film was finished: 12 requests over 7 minutes, to make its start screen appear when the browser blocks sound.</p>
-    <p>Lines of code count everything the agent wrote, including its music analysis and test scripts, but not libraries or blank lines. A tool action is one command, file read, file edit or web search.</p>
-    <p>Frame rates were measured on an Apple M4, one film at a time, for six seconds at six or more points in each. 60 is the most the test could show.</p>
-    <p>The music is a cover, loosely based on Andreas Vollenweider’s 1984 album <cite>White Winds</cite>.</p>
+    <p><b>Cost.</b> I took the token counts from each agent’s own logs and applied the companies’ published API prices as of December 2026. I ran the experiment through existing accounts, so these figures are estimates of what the work would have cost at retail.</p>
+    <p><b>Time.</b> The clock started when each agent received its brief and stopped when it declared the film finished. That includes time spent waiting for renders and other processes. Several agents shared a laptop for part of the experiment, so the timings are somewhat approximate.</p>
+    <p><b>One small repair.</b> Gemini’s film needed a fix after it was finished to make its opening screen appear when the browser blocked autoplay. Its totals include the additional 12 requests and seven minutes of work.</p>
+    <p><b>Code.</b> I counted everything each agent wrote, including its music analysis and testing scripts. Third-party libraries and blank lines are excluded. Each command, file read, file edit or web search counts as one tool action.</p>
+    <p><b>Performance.</b> I tested each film separately on an Apple M4, measuring six seconds of playback at six or more points throughout the film. All four reached 60 frames per second, the highest the test could measure.</p>
   </div>
 </main>
 <div id="tip" hidden><strong></strong><span></span></div>
