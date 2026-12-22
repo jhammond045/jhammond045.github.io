@@ -1,0 +1,2 @@
+// The oval that the skaters follow: s metres along, lane l metres out, o metres to the side of that lane. Returns [x, z, heading].
+export const track = (s, l, o = 0) => { const a = 25, R = l + 1.4, W = R + o, c = Math.PI * R, per = 2 * a + 2 * c; let u = ((s % per) + per) % per; if (u < a) return [W, -12.5 + u, 0]; u -= a; if (u < c) { const t = u / R; return [Math.cos(t) * W, 12.5 + Math.sin(t) * W, -t]; } u -= c; if (u < a) return [-W, 12.5 - u, Math.PI]; u -= a; const t = u / R; return [-Math.cos(t) * W, -12.5 - Math.sin(t) * W, Math.PI - t]; };

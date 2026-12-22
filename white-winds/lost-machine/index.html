@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Lost Machine</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%23d8432b'/%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: Jost; src: url(assets/font/jost.woff2) format('woff2'); font-weight: 100 900; font-display: block }
+  * { box-sizing: border-box }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color: #f3ead9; font: 400 16px/1.4 Jost, Futura, sans-serif; -webkit-font-smoothing: antialiased }
+  #stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); overflow: hidden; container-type: size; cursor: none }
+  #stage.awake { cursor: default }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+  .title { position: absolute; left: 0; right: 0; text-align: center; font-weight: 300; letter-spacing: .62em; text-indent: .62em; white-space: pre; pointer-events: none }
+  #name { top: 19.4%; font-size: 3.5cqw; line-height: 1; opacity: 0; color: #2c1a0c; font-weight: 400 }
+  #name span { opacity: 0 }
+  #start { position: absolute; inset: 0; border: 0; padding: 0; margin: 0; width: 100%; height: 100%; background: none; color: inherit; font: inherit; cursor: pointer; opacity: 0; transition: opacity .9s; pointer-events: none }
+  #start.on { opacity: 1; pointer-events: auto }
+  #start.gone { transition-duration: .35s }
+  #start.end .title { display: none }
+  #start.end p { top: 48% }
+  #start.end.on { transition: opacity 2.6s 1.1s }
+  #start .title { top: 42.5%; font-size: 4.2cqw; line-height: 1; text-shadow: 0 0 .45em rgba(20, 12, 4, .85) }
+  #start p { position: absolute; left: 0; right: 0; top: 91.6%; margin: 0; text-align: center; font-size: max(13px, 1.2cqw); letter-spacing: .24em; text-shadow: 0 0 .5em #000 }
+  #start:focus-visible p { text-decoration: underline; text-underline-offset: .5em; outline: none }
+  #start:focus { outline: none }
+  #start i { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: #e0452b; box-shadow: 0 0 .9em #e0452b; margin-right: .95em; vertical-align: .06em; animation: led 2.4s ease-in-out infinite }
+  @keyframes led { 50% { opacity: .35 } }
+  #load { position: absolute; left: 50%; top: 50%; width: 22cqw; height: 1px; margin-left: -11cqw; background: rgba(243, 234, 217, .14); transition: opacity .6s }
+  #load b { position: absolute; inset: 0; background: #f3ead9; opacity: .7; transform-origin: 0 0; transform: scaleX(0); transition: transform .4s }
+  #load.off { opacity: 0 }
+  #bar { position: absolute; left: 4%; right: 4%; bottom: 3.4%; display: flex; align-items: center; gap: 1.1em; opacity: 0; transition: opacity .4s; font-size: max(11px, 1cqw); font-variant-numeric: tabular-nums; pointer-events: none; text-shadow: 0 0 6px #000 }
+  .awake #bar.ready { opacity: .92; pointer-events: auto }
+  #bar button { all: unset; width: 1.5em; height: 1.5em; cursor: pointer; display: grid; place-items: center }
+  #bar button:focus-visible, #bar input:focus-visible { outline: 1px solid #f3ead9; outline-offset: 3px }
+  #bar svg { width: 1.25em; height: 1.25em; fill: currentColor; display: block }
+  #bar input { flex: 1; appearance: none; height: 1.6em; background: none; margin: 0; cursor: pointer }
+  #bar input::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, #f3ead9 var(--p, 0%), rgba(243, 234, 217, .28) 0) }
+  #bar input::-webkit-slider-thumb { appearance: none; width: 11px; height: 11px; border-radius: 50%; background: #f3ead9; margin-top: -4.5px }
+  #msg { position: absolute; inset: auto 12% 46%; text-align: center; font-size: 16px }
+</style>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div id="name" class="title" aria-hidden="true"></div>
+  <div id="load"><b></b></div>
+  <button id="start" type="button" aria-label="Play A Lost Machine"><span class="title">A LOST MACHINE</span><p><i></i><span id="hint">click to play, with sound</span></p></button>
+  <div id="bar"><button id="play" type="button" aria-label="Pause"></button><input id="seek" type="range" min="0" max="375" step=".05" value="0" aria-label="Position in the film"><span id="time">0:00</span><button id="full" type="button" aria-label="Full screen"><svg viewBox="0 0 16 16"><path d="M1 1h5v1.6H2.6V6H1zM10 1h5v5h-1.6V2.6H10zM1 10h1.6v3.4H6V15H1zM13.4 10H15v5h-5v-1.6h3.4z"/></svg></button></div>
+  <div id="msg" role="alert"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</html>
