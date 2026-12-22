@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>White Winds — Ambient 3D Visualization</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%232e6fb8'/><circle cx='32' cy='32' r='16' fill='%23ffffff' opacity='0.9'/></svg>" />
+  <script type="module" crossorigin src="./assets/index-BN5kpU-n.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BFxfykRq.css">
+</head>
+<body>
+  <canvas id="scene-canvas"></canvas>
+
+  <!-- Subtle chapter title whisper that fades in briefly at each Act -->
+  <div id="chapter-toast" aria-live="polite">
+    <div id="chapter-numeral">I</div>
+    <div id="chapter-title">The White Winds</div>
+    <div id="chapter-sub">The White Boat (First View)</div>
+  </div>
+
+  <!-- Minimal, ethereal Start Screen (shown only if Chrome blocks autoplay with sound) -->
+  <div id="start-overlay" class="hidden">
+    <div class="start-card">
+      <div class="start-eyebrow">AMBIENT VISUAL ODYSSEY</div>
+      <h1 class="start-title">WHITE WINDS</h1>
+      <p class="start-subtitle">Inspired by Andreas Vollenweider (1984)</p>
+      <button id="start-btn" type="button">
+        <span class="play-triangle"></span>
+        <span>Begin Journey</span>
+      </button>
+      <div class="start-hint">Sound &amp; 3D visuals launch together · Press Space to pause · Keys 1–4 for chapters</div>
+    </div>
+  </div>
+
+  <!-- Purposeful Finale Overlay (fades in gently at 9:37–9:40) -->
+  <div id="end-overlay" class="hidden">
+    <div class="end-card">
+      <div class="start-eyebrow">FINALE</div>
+      <h2 class="end-title">WHITE WINDS</h2>
+      <p class="end-subtitle">I. The White Winds · II. Hall of the Stairs · III. Hall of the Mosaics · IV. The Glass Hall</p>
+      <button id="replay-btn" type="button">Replay from Beginning</button>
+    </div>
+  </div>
+
+  <!-- Auto-hiding minimal cinematic HUD -->
+  <div id="hud" class="hud-hidden">
+    <div class="hud-chapters">
+      <button class="chap-btn" data-t="0">I · White Winds</button>
+      <button class="chap-btn" data-t="113">II · Hall of the Stairs</button>
+      <button class="chap-btn" data-t="264">III · Hall of the Mosaics</button>
+      <button class="chap-btn" data-t="413">IV · The Glass Hall</button>
+    </div>
+    <div class="hud-controls">
+      <button id="play-pause-btn" type="button" title="Play / Pause (Space)" aria-label="Play or Pause">❚❚</button>
+      <span id="time-current">0:00</span>
+      <div id="scrubber-wrap" role="slider" aria-label="Timeline" tabindex="0">
+        <div id="scrubber-track">
+          <div id="scrubber-fill"></div>
+          <div class="scrubber-mark" style="left: 19.48%" title="Hall of the Stairs (1:53)"></div>
+          <div class="scrubber-mark" style="left: 45.52%" title="Hall of the Mosaics (4:24)"></div>
+          <div class="scrubber-mark" style="left: 71.21%" title="The Glass Hall (6:53)"></div>
+          <div class="scrubber-mark" style="left: 81.98%" title="Pan Flute Awakening (7:55)"></div>
+          <div id="scrubber-thumb"></div>
+        </div>
+      </div>
+      <span id="time-total">9:40</span>
+      <button id="mute-btn" type="button" title="Mute / Unmute (M)" aria-label="Mute">🔊</button>
+      <button id="fs-btn" type="button" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>White Winds</title>
+    <link rel="stylesheet" href="./src/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/build/three.module.js",
+          "three/addons/": "./vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <audio id="music" src="./assets/andreas.mp3" preload="auto"></audio>
+
+    <div id="start" class="overlay">
+      <div class="eclipse-mark" aria-hidden="true">
+        <span class="sun"></span>
+        <span class="moon"></span>
+        <span class="earth"></span>
+      </div>
+      <p class="kicker">another sky</p>
+      <h1>White Winds</h1>
+      <p class="hint">click to begin</p>
+    </div>
+
+    <div id="fade" class="fade"></div>
+    <div id="debug" hidden></div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

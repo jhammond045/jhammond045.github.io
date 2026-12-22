@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover" />
+    <title>White Winds · The five lights</title>
+    <link rel="icon" href="data:," />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        color: #fff;
+        background: #020710;
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        user-select: none;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100dvh;
+      }
+      button,
+      input {
+        cursor: pointer;
+      }
+      button {
+        color: inherit;
+        font: inherit;
+        background: none;
+        border: none;
+      }
+      #cover {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, #02163205 24%, #02274133 49%, #011632bd 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 1.3s;
+        opacity: 0;
+        pointer-events: none;
+      }
+      #cover.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      #label {
+        position: absolute;
+        bottom: 10.6%;
+        text-align: center;
+        text-shadow: 0 2px 22px #03204780;
+      }
+      #title {
+        display: block;
+        font:
+          normal clamp(30px, min(7.5vw, 8.5vh), 112px)/1.18 'Baskerville',
+          'Times New Roman',
+          serif;
+        letter-spacing: 0.154em;
+        padding-left: 0.154em;
+        margin: 0 0 0.44em;
+        text-transform: uppercase;
+      }
+      #play {
+        letter-spacing: 0.38em;
+        font-size: clamp(10px, 1.45vh, 17px);
+        padding-left: 0.38em;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1em;
+      }
+      #play::before,
+      #play::after {
+        content: '';
+        width: 3.5em;
+        height: 1px;
+        background: #fff9;
+      }
+      #hud {
+        position: absolute;
+        bottom: 0;
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: 15px;
+        padding: 40px 4vw 25px;
+        opacity: 0;
+        transition: opacity 0.4s;
+        background: linear-gradient(transparent, #02071388);
+        font-size: 12px;
+        letter-spacing: 1px;
+        font-variant-numeric: tabular-nums;
+        pointer-events: none;
+      }
+      #hud.shown {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      #hud button {
+        padding: 8px;
+        font-size: 18px;
+      }
+      input {
+        width: 100%;
+        accent-color: white;
+        height: 3px;
+        flex: 1;
+      }
+      #loading {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 30px;
+        height: 30px;
+        margin: -15px;
+        border-radius: 50%;
+        border: 1px solid #fffb;
+        border-right-color: transparent;
+        animation: cycle 1.7s infinite linear;
+      }
+      @keyframes cycle {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+      body.still {
+        cursor: none;
+      }
+      #cover:focus-visible {
+        outline: 1px solid #fff6;
+        outline-offset: -10px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="film"></canvas><audio id="score" preload="auto" src="andreas.mp3"></audio>
+    <button id="cover" aria-label="Begin White Winds">
+      <span id="label"><span id="title">White Winds</span><span id="play">Begin</span></span>
+    </button>
+    <div id="hud">
+      <button id="pause" aria-label="Play or pause">Ⅱ</button><span id="pos"></span
+      ><input id="seek" type="range" min="0" max="540" step=".01" value="0" aria-label="Seek" /><span>9:00</span
+      ><button id="full" aria-label="Fullscreen">⛶</button>
+    </div>
+    <div id="loading"></div>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

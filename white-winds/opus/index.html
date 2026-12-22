@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>White Winds</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #03060d; color: #fff; overflow: hidden; font: 400 15px/1.5 Optima, "Avenir Next", "Segoe UI", sans-serif; }
+  body.idle { cursor: none; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  button, input { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+  :focus-visible { outline: 1px solid #fff9; outline-offset: 6px; border-radius: 4px; }
+
+  /* loading and start: a moon slides over the sun; when everything is ready the corona appears.
+     Same place and size as the sun in the first frame, so one dissolves into the other. */
+  #start { position: fixed; inset: 0; background: radial-gradient(circle at 50% 50%, #0a1a33, #03060d 62%); transition: opacity 2.2s ease, visibility 0s 2.2s; }
+  #start.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+  #eclipse { position: absolute; left: 50%; top: 50.2%; width: 22.4vh; height: 22.4vh; margin: -11.2vh; border-radius: 50%; }
+  #eclipse:focus-visible { border-radius: 50%; outline-offset: 26px; }
+  #eclipse i { position: absolute; inset: 0; border-radius: 50%; }
+  .sun { background: #fffdf6; box-shadow: 0 0 46px 6px #bcdcff70; overflow: hidden; }
+  .moon { background: #07101f; inset: -1px !important; transform: translate(calc((1 - var(--p, 0)) * -104%), calc((1 - var(--p, 0)) * 26%)); transition: transform .35s linear; }
+  .corona { opacity: 0; transform: scale(.94); transition: opacity 1.6s, transform 2.4s; box-shadow: 0 0 3px 1px #fff, 0 0 20px 4px #e9f4ff, 0 0 70px 16px #9cc6ff88, 0 0 190px 60px #6ba4ff44; background: #050b16; }
+  #start.ready .corona { opacity: 1; transform: none; animation: breathe 6s 2s ease-in-out infinite alternate; }
+  #start.ready #eclipse:hover .corona { box-shadow: 0 0 4px 2px #fff, 0 0 30px 8px #f2f8ff, 0 0 100px 26px #b4d4ffaa, 0 0 240px 90px #7fb2ff55; }
+  @keyframes breathe { to { filter: brightness(1.35); } }
+  #words { position: absolute; top: 72vh; width: 100%; text-align: center; }
+  #start h1 { margin: 0; padding-left: .5em; font-size: clamp(22px, 3.5vh, 54px); font-weight: 400; letter-spacing: .5em; text-transform: uppercase; }
+  #start p { margin: 1.6vh 0 0; font-size: clamp(13px, 1.55vh, 24px); opacity: .7; letter-spacing: .06em; }
+  #start b { font-weight: 400; color: #fff; }
+
+  /* controls: only while the mouse moves */
+  #ui { position: fixed; inset: auto 0 0; padding: 60px 34px 22px; display: grid; grid-template-columns: auto 1fr auto auto; gap: 8px 20px; align-items: center; background: linear-gradient(#0000, #0008); text-shadow: 0 1px 6px #0009; opacity: 0; transition: opacity .5s; }
+  body.ui #ui { opacity: 1; }
+  #ui button { opacity: .85; } #ui button:hover { opacity: 1; }
+  #parts { grid-column: 2; position: relative; height: 1.6em; letter-spacing: .03em; }
+  #parts button { position: absolute; bottom: 0; max-width: var(--w); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: left; padding-left: 7px; border-left: 1px solid #fff8; font-size: 13.5px; line-height: 1.3; }
+  #parts button.on { opacity: 1; border-color: #fff; }
+  #play { grid-row: 2; width: 22px; height: 22px; } #play svg, #full svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 1.6; display: block; }
+  #full { grid-row: 2; grid-column: 4; width: 20px; height: 20px; }
+  #seek { grid-row: 2; width: 100%; appearance: none; height: 20px; }
+  #seek::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, #fff var(--at, 0%), #fff5 0); border-radius: 2px; }
+  #seek::-webkit-slider-thumb { appearance: none; width: 13px; height: 13px; margin-top: -5.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px #bfe0ff; }
+  #time { grid-row: 2; font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { .corona { animation: none !important; } }
+</style>
+
+<canvas aria-label="Animated film that follows the music"></canvas>
+<audio preload="auto"><source src="assets/andreas.mp4" type="audio/mp4"><source src="assets/andreas.mp3" type="audio/mpeg"></audio>
+
+<div id="ui">
+  <div id="parts"></div>
+  <button id="play" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <input id="seek" type="range" min="0" step="0.1" value="0" aria-label="Position">
+  <span id="time">0:00</span>
+  <button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+
+<div id="start">
+  <button id="eclipse" aria-label="Begin" disabled><i class="sun"><i class="moon"></i></i><i class="corona"></i></button>
+  <div id="words"><h1>White Winds</h1><p id="hint">&nbsp;</p></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</html>
